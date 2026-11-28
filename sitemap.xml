@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://delijsterij.nl/exposities.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://delijsterij.nl/restauraties.html</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
