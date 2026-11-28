@@ -4816,3 +4816,36 @@ body.page-kunstenaars
     transform: translateX(0);
   }
 }
+
+/* Naam onderaan de kaart, zodat kaarten met korte en lange teksten netjes uitlijnen */
+.reviews-marquee.is-running .review-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviews-marquee.is-running .review-author {
+  margin-top: auto;
+}
+
+/* Lange review: bredere kaart, zodat de rij niet onnodig hoog wordt */
+.reviews-marquee.is-running .review-card--wide {
+  flex-basis: min(660px, 82vw);
+}
+
+/* Telefoon: elke kaart zo hoog als zijn eigen tekst, verticaal gecentreerd */
+@media (max-width: 700px) {
+  .reviews-marquee.is-running .reviews-grid {
+    align-items: center;
+  }
+
+  .reviews-marquee.is-running .review-card,
+  .reviews-marquee.is-running .review-card--wide {
+    flex-basis: 86vw;
+    padding: 1.4rem;
+  }
+
+  .reviews-marquee.is-running .review-text {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+}
