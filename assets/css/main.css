@@ -4750,3 +4750,22 @@ body.page-kunstenaars .portfolio-gallery-grid--marco.portfolio-gallery-grid--fou
     grid-template-columns: 1fr;
   }
 }
+
+/* Rij van vier: foto vult het kader */
+body.page-kunstenaars
+  .portfolio-showcase--mike-works
+  .portfolio-gallery-grid--marco.portfolio-gallery-grid--four
+  .portfolio-work-card
+  picture {
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+
+body.page-kunstenaars
+  .portfolio-showcase--mike-works
+  .portfolio-gallery-grid--marco.portfolio-gallery-grid--four
+  .portfolio-work-card
+  img.portfolio-work-image--marco-portrait {
+  max-width: 100%;
+  max-height: 100%;
+}
