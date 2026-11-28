@@ -4779,3 +4779,40 @@ body.page-kunstenaars
   background: transparent;
   object-fit: cover;
 }
+
+/* -- REVIEWS: doorlopende rij van links naar rechts -- */
+/* Zonder script (of met beweging uitgezet) blijft het gewone raster hierboven gelden. */
+.reviews-marquee.is-running {
+  overflow: hidden;
+  margin-top: 3rem;
+  margin-inline: calc(var(--reviews-bleed, 0px) * -1);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.reviews-marquee.is-running .reviews-grid {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  margin-top: 0;
+  animation: reviews-loop 60s linear infinite;
+}
+
+.reviews-marquee.is-running .review-card {
+  flex: 0 0 min(420px, 82vw);
+  margin-right: 1.5rem;
+}
+
+.reviews-marquee.is-running:hover .reviews-grid,
+.reviews-marquee.is-running:focus-within .reviews-grid {
+  animation-play-state: paused;
+}
+
+@keyframes reviews-loop {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

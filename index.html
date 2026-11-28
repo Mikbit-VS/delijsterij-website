@@ -70,14 +70,14 @@
     />
     <link
       rel="preload"
-      href="assets/css/main.css?v=20261128expo5"
+      href="assets/css/main.css?v=20261128reviews1"
       as="style"
       onload="
         this.onload = null;
         this.rel = 'stylesheet';
       "
     />
-    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261128expo5" /></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261128reviews1" /></noscript>
   </head>
   <body>
     <header class="site-header site-header--home" id="top">
@@ -507,6 +507,14 @@
             ervaren.
           </p>
         </div>
+        <!--
+          REVIEW TOEVOEGEN
+          Kopieer een blok <div class="review-card"> ... </div> en zet het erachter. Geef de
+          tekst en de naam een volgend nummer (index.review-text.4, index.review-author.4).
+          De kaarten schuiven vanzelf van links naar rechts door het beeld; het script onderaan
+          deze pagina herhaalt ze zodat de rij doorloopt.
+        -->
+        <div class="reviews-marquee">
         <div class="reviews-grid">
           <div class="review-card">
             <div class="stars">★★★★★</div>
@@ -539,6 +547,7 @@
               <strong>Thomas B.</strong> — fotograaf, Leiden
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -752,6 +761,44 @@
       </div>
     </footer>
     <script src="assets/js/main.js?v=20260504formphp1" defer=""></script>
+    <script>
+      // Reviews: laat de kaarten doorlopend van links naar rechts door het beeld schuiven.
+      (function () {
+        var marquee = document.querySelector('.reviews-marquee');
+        var track = marquee && marquee.querySelector('.reviews-grid');
+        if (!track || !track.children.length) return;
+        // Wie beweging heeft uitgezet, houdt de gewone rij kaarten.
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var originals = Array.prototype.slice.call(track.children);
+        var section = marquee.closest('section');
+
+        function setBleed() {
+          // Laat de rij tot aan de schermranden lopen, voorbij de marge van de sectie.
+          var pad = section ? parseFloat(getComputedStyle(section).paddingLeft) || 0 : 0;
+          marquee.style.setProperty('--reviews-bleed', pad + 'px');
+        }
+
+        marquee.classList.add('is-running');
+        setBleed();
+
+        // Herhaal de kaarten tot één reeks breder is dan het scherm, en zet er dan een
+        // tweede reeks naast: zo sluit het einde naadloos aan op het begin.
+        var setWidth = track.scrollWidth;
+        var screenWidth = Math.max(window.innerWidth, window.screen ? window.screen.width : 0);
+        var repeats = Math.max(1, Math.ceil(screenWidth / setWidth));
+        for (var i = 1; i < repeats * 2; i += 1) {
+          originals.forEach(function (card) {
+            var copy = card.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+          });
+        }
+        // Vaste snelheid, ongeacht het aantal reviews: ongeveer 35 pixels per seconde.
+        track.style.animationDuration = Math.round((setWidth * repeats) / 35) + 's';
+        window.addEventListener('resize', setBleed);
+      })();
+    </script>
 
     <script src="assets/js/content-loader.js?v=20260414cms" defer=""></script>
   </body>
