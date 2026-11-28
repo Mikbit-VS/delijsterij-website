@@ -4669,13 +4669,13 @@ body.page-exposities .page-hero .hero-sub {
 }
 
 .expo-card:has(.expo-card-image) {
-  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
+  align-items: start;
 }
 
 .expo-card-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
