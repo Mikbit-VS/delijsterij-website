@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "perf:lighthouse": "node tools/run-lighthouse.mjs"
+    "perf:lighthouse": "node tools/run-lighthouse.mjs",
+    "verhalen": "node tools/bouw-verhalen.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,8 +24,10 @@
   "homepage": "https://github.com/Mikbit-VS/delijsterij-website#readme",
   "devDependencies": {
     "cheerio": "^1.2.0",
+    "gray-matter": "^4.0.3",
     "http-server": "^14.1.1",
     "lighthouse": "^13.1.0",
+    "marked": "^18.3.0",
     "sharp": "^0.34.5"
   }
 }
