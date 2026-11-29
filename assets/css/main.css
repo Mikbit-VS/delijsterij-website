@@ -4799,7 +4799,10 @@ body.page-kunstenaars
 }
 
 .reviews-marquee.is-running .review-card {
-  flex: 0 0 min(420px, 82vw);
+  /* Breedte via width, niet via flex-basis: Safari (iPhone) telt flex-basis niet mee
+     bij width: max-content, waardoor de rij veel te breed werd en leeg in beeld stond. */
+  flex: 0 0 auto;
+  width: min(420px, 82vw);
   margin-right: 1.5rem;
 }
 
@@ -4829,7 +4832,7 @@ body.page-kunstenaars
 
 /* Lange review: bredere kaart, zodat de rij niet onnodig hoog wordt */
 .reviews-marquee.is-running .review-card--wide {
-  flex-basis: min(660px, 82vw);
+  width: min(660px, 82vw);
 }
 
 /* Telefoon: elke kaart zo hoog als zijn eigen tekst, verticaal gecentreerd */
@@ -4840,7 +4843,7 @@ body.page-kunstenaars
 
   .reviews-marquee.is-running .review-card,
   .reviews-marquee.is-running .review-card--wide {
-    flex-basis: 86vw;
+    width: 86vw;
     padding: 1.4rem;
   }
 

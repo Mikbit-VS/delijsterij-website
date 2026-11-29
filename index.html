@@ -70,14 +70,14 @@
     />
     <link
       rel="preload"
-      href="assets/css/main.css?v=20261128reviews3"
+      href="assets/css/main.css?v=20261129reviews1"
       as="style"
       onload="
         this.onload = null;
         this.rel = 'stylesheet';
       "
     />
-    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261128reviews3" /></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261129reviews1" /></noscript>
   </head>
   <body>
     <header class="site-header site-header--home" id="top">
@@ -905,23 +905,39 @@
         }
 
         marquee.classList.add('is-running');
-        setBleed();
 
-        // Herhaal de kaarten tot één reeks breder is dan het scherm, en zet er dan een
-        // tweede reeks naast: zo sluit het einde naadloos aan op het begin.
-        var setWidth = track.scrollWidth;
-        var screenWidth = Math.max(window.innerWidth, window.screen ? window.screen.width : 0);
-        var repeats = Math.max(1, Math.ceil(screenWidth / setWidth));
-        for (var i = 1; i < repeats * 2; i += 1) {
-          originals.forEach(function (card) {
-            var copy = card.cloneNode(true);
-            copy.setAttribute('aria-hidden', 'true');
-            track.appendChild(copy);
-          });
+        function build() {
+          setBleed();
+          // Herhaal de kaarten tot één reeks breder is dan het scherm, en zet er dan een
+          // tweede reeks naast: zo sluit het einde naadloos aan op het begin.
+          var setWidth = track.scrollWidth;
+          var screenWidth = Math.max(window.innerWidth, window.screen ? window.screen.width : 0);
+          var repeats = Math.max(1, Math.ceil(screenWidth / setWidth));
+          for (var i = 1; i < repeats * 2; i += 1) {
+            originals.forEach(function (card) {
+              var copy = card.cloneNode(true);
+              copy.setAttribute('aria-hidden', 'true');
+              track.appendChild(copy);
+            });
+          }
+          // Vaste snelheid, ongeacht het aantal reviews: ongeveer 35 pixels per seconde.
+          // Op een telefoon is maar één kaart tegelijk in beeld, dus daar gaat het langzamer.
+          var speed = window.innerWidth <= 700 ? 18 : 35;
+          track.style.animationDuration = Math.round((setWidth * repeats) / speed) + 's';
+          window.addEventListener('resize', setBleed);
         }
-        // Vaste snelheid, ongeacht het aantal reviews: ongeveer 35 pixels per seconde.
-        track.style.animationDuration = Math.round((setWidth * repeats) / 35) + 's';
-        window.addEventListener('resize', setBleed);
+
+        // De stylesheet wordt uitgesteld geladen. Wacht met meten tot hij is toegepast,
+        // anders klopt de breedte van de rij niet (vooral bij een eerste bezoek).
+        var tries = 0;
+        (function whenStyled() {
+          if (getComputedStyle(track).display === 'flex' || tries > 100) {
+            build();
+            return;
+          }
+          tries += 1;
+          setTimeout(whenStyled, 100);
+        })();
       })();
     </script>
 
