@@ -70,14 +70,14 @@
     />
     <link
       rel="preload"
-      href="assets/css/main.css?v=20261129reviews1"
+      href="assets/css/main.css?v=20261129reviews2"
       as="style"
       onload="
         this.onload = null;
         this.rel = 'stylesheet';
       "
     />
-    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261129reviews1" /></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261129reviews2" /></noscript>
   </head>
   <body>
     <header class="site-header site-header--home" id="top">
@@ -904,9 +904,102 @@
           marquee.style.setProperty('--reviews-bleed', pad + 'px');
         }
 
-        marquee.classList.add('is-running');
+        // Telefoon: één kaart tegelijk in beeld, die even blijft staan. Breder scherm: doorlopende rij.
+        var stepping = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+        marquee.classList.add(stepping ? 'is-stepping' : 'is-running');
+
+        function buildSteps() {
+          setBleed();
+          window.addEventListener('resize', setBleed);
+          var total = originals.length;
+          // Kopie van de eerste kaart achteraan, zodat de rij onzichtbaar opnieuw kan beginnen.
+          var extra = originals[0].cloneNode(true);
+          extra.setAttribute('aria-hidden', 'true');
+          track.appendChild(extra);
+          var cards = track.children;
+          var timer = null;
+          var visible = false;
+          var touching = false;
+
+          function leftFor(i) {
+            var card = cards[i];
+            return card.offsetLeft - (marquee.clientWidth - card.offsetWidth) / 2;
+          }
+          function current() {
+            var mid = marquee.scrollLeft + marquee.clientWidth / 2;
+            var best = 0;
+            var bestDist = Infinity;
+            for (var i = 0; i < cards.length; i += 1) {
+              var dist = Math.abs(cards[i].offsetLeft + cards[i].offsetWidth / 2 - mid);
+              if (dist < bestDist) {
+                bestDist = dist;
+                best = i;
+              }
+            }
+            return best;
+          }
+          function go(i, smooth) {
+            var left = leftFor(i);
+            if (smooth) {
+              marquee.scrollTo({ left: left, behavior: 'smooth' });
+              return;
+            }
+            // Zonder animatie: even het vastklikken uit, anders springt Safari niet in één keer.
+            marquee.style.scrollSnapType = 'none';
+            marquee.scrollLeft = left;
+            void marquee.offsetWidth;
+            marquee.style.scrollSnapType = '';
+          }
+          // Leestijd naar lengte van de tekst: korte review korter, lange review langer in beeld.
+          function readTime(i) {
+            var length = cards[i].textContent.replace(/\s+/g, ' ').length;
+            return Math.min(14000, 2500 + length * 38);
+          }
+          function schedule(i) {
+            clearTimeout(timer);
+            if (!visible || touching) return;
+            timer = setTimeout(step, readTime(i));
+          }
+          function step() {
+            var i = current();
+            if (i >= total) {
+              go(0, false);
+              i = 0;
+            }
+            go(i + 1, true);
+            schedule(i + 1);
+          }
+
+          // Wie zelf veegt, bepaalt het tempo; daarna loopt het vanzelf weer verder.
+          marquee.addEventListener('touchstart', function () {
+            touching = true;
+            clearTimeout(timer);
+          }, { passive: true });
+          function release() {
+            touching = false;
+            schedule(current());
+          }
+          marquee.addEventListener('touchend', release, { passive: true });
+          marquee.addEventListener('touchcancel', release, { passive: true });
+
+          // Alleen doorlopen terwijl de reviews in beeld zijn.
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+              visible = entries[0].isIntersecting;
+              if (visible) schedule(current());
+              else clearTimeout(timer);
+            }, { threshold: 0.4 }).observe(marquee);
+          } else {
+            visible = true;
+            schedule(0);
+          }
+        }
 
         function build() {
+          if (stepping) {
+            buildSteps();
+            return;
+          }
           setBleed();
           // Herhaal de kaarten tot één reeks breder is dan het scherm, en zet er dan een
           // tweede reeks naast: zo sluit het einde naadloos aan op het begin.
@@ -921,9 +1014,7 @@
             });
           }
           // Vaste snelheid, ongeacht het aantal reviews: ongeveer 35 pixels per seconde.
-          // Op een telefoon is maar één kaart tegelijk in beeld, dus daar gaat het langzamer.
-          var speed = window.innerWidth <= 700 ? 18 : 35;
-          track.style.animationDuration = Math.round((setWidth * repeats) / speed) + 's';
+          track.style.animationDuration = Math.round((setWidth * repeats) / 35) + 's';
           window.addEventListener('resize', setBleed);
         }
 

@@ -4852,3 +4852,40 @@ body.page-kunstenaars
     line-height: 1.55;
   }
 }
+
+/* -- REVIEWS op telefoon: één kaart tegelijk, stapsgewijs (en zelf te vegen) -- */
+.reviews-marquee.is-stepping {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 3rem;
+  margin-inline: calc(var(--reviews-bleed, 0px) * -1);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.reviews-marquee.is-stepping::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-marquee.is-stepping .reviews-grid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  margin-top: 0;
+  padding-inline: 7vw;
+}
+
+.reviews-marquee.is-stepping .review-card {
+  flex: 0 0 auto;
+  width: 86vw;
+  padding: 1.4rem;
+  scroll-snap-align: center;
+}
+
+.reviews-marquee.is-stepping .review-text {
+  font-size: 17px;
+  line-height: 1.55;
+}
