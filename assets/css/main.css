@@ -1629,6 +1629,44 @@ a.contact-row-val:hover {
   min-height: 110px;
 }
 
+.form-field input[type='file'] {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.form-field input[type='file']::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.form-field input[type='file']:hover::file-selector-button {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.form-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.form-hint.is-error {
+  color: #9b2c1f;
+}
+
 .form-submit {
   align-self: flex-start;
 }

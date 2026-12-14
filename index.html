@@ -70,14 +70,14 @@
     />
     <link
       rel="preload"
-      href="assets/css/main.css?v=20261129verhalen2"
+      href="assets/css/main.css?v=20261214fotos1"
       as="style"
       onload="
         this.onload = null;
         this.rel = 'stylesheet';
       "
     />
-    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261129verhalen2" /></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261214fotos1" /></noscript>
   </head>
   <body>
     <header class="site-header site-header--home" id="top">
@@ -837,6 +837,7 @@
             <form
               action="contact-form.php"
               method="POST"
+              enctype="multipart/form-data"
               class="form"
               aria-labelledby="contact-form-heading"
             >
@@ -871,6 +872,20 @@
                   type="text"
                   placeholder="Bijvoorbeeld: schilderij, foto, borduurwerk of object"
                 />
+              </div>
+              <div class="form-field form-field--fotos">
+                <label for="fotos">Foto van uw werk (optioneel)</label>
+                <input
+                  id="fotos"
+                  name="fotos[]"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple=""
+                  aria-describedby="fotos-hint"
+                />
+                <p class="form-hint" id="fotos-hint" aria-live="polite">
+                  Maximaal 3 foto's (JPG, PNG of WEBP). Een foto helpt ons om u gericht te adviseren.
+                </p>
               </div>
               <div class="form-field">
                 <label for="bericht" data-content-key="index.label.5">Bericht</label>
@@ -916,7 +931,7 @@
         <a href="https://appifyxl.nl" target="_blank" rel="noopener">Powered by AppifyXL</a>
       </div>
     </footer>
-    <script src="assets/js/main.js?v=20260504formphp1" defer=""></script>
+    <script src="assets/js/main.js?v=20261214fotos1" defer=""></script>
     <script>
       // Reviews: laat de kaarten doorlopend van links naar rechts door het beeld schuiven.
       (function () {

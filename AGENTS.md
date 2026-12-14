@@ -14,7 +14,7 @@ Korte context zodat eenvoudige opdrachten in één keer goed landen.
 
 ## JavaScript
 
-- `site/assets/js/main.js` — alleen op **`index.html`** geladen. Na wijziging: **`?v=`** op die script-tag zetten of verhogen.
+- `assets/js/main.js` — op **alle** pagina's geladen (ook de verhaalpagina's, via `tools/bouw-verhalen.mjs`). Na wijziging: **`?v=`** op alle script-tags verhogen en `npm run verhalen` draaien.
 
 ## Shell (Windows)
 
@@ -28,7 +28,7 @@ Korte context zodat eenvoudige opdrachten in één keer goed landen.
 
 ## Contactformulier
 
-- Alleen op **`site/index.html`** (`#contact`). Verzenden gebeurt via **`main.js`** (mailto met ingevulde velden); geen server nodig op statische hosting.
+- Alleen op **`index.html`** (`#contact`). Verzenden gebeurt server-side via **`contact-form.php`** (PHP `mail()` naar info@delijsterij.nl), met optioneel maximaal 3 foto's als bijlage. `main.js` verkleint de foto's vooraf in de browser.
 
 ## Live bekijken
 
