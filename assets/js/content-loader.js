@@ -34,8 +34,22 @@
     });
   }
 
+  // Adreslinks naar Google Maps volgen de getoonde tekst, zodat een adres dat
+  // via beheer/ is aangepast ook naar de juiste plek op de kaart wijst.
+  function updateMapsLinks() {
+    document.querySelectorAll('a[data-maps-link]').forEach((link) => {
+      const adres = (link.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!adres) return;
+      link.href =
+        'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adres);
+      link.setAttribute('aria-label', adres + ' (opent in Google Maps)');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
+    updateMapsLinks();
     const data = await fetchFirst(CONTENT_URLS);
     applyPageContent(data);
+    updateMapsLinks();
   });
 })();
