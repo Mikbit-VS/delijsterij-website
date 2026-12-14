@@ -5757,3 +5757,117 @@ a.contact-row-val:has(.contact-icoon) {
   position: relative;
   top: 3px;
 }
+
+/* -- CONTACTBALK: vaste balk onderaan op telefoons (opgebouwd in main.js) -- */
+.contactbalk {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .contactbalk {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--ink);
+    border-top: 1px solid rgba(196, 146, 62, 0.35);
+    box-shadow: 0 -6px 18px rgba(28, 24, 18, 0.12);
+  }
+
+  .contactbalk a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 60px;
+    padding: 8px 4px 7px;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .contactbalk a + a {
+    border-left: 1px solid rgba(247, 243, 236, 0.08);
+  }
+
+  .contactbalk svg {
+    color: var(--gold-light);
+  }
+
+  .contactbalk a:active {
+    background: rgba(247, 243, 236, 0.08);
+  }
+
+  .contactbalk a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: -4px;
+  }
+
+  /* Ruimte onderaan, zodat de balk de footer niet afdekt */
+  body.heeft-contactbalk {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media print {
+  .contactbalk {
+    display: none !important;
+  }
+}
+
+/* -- HOMEPAGE OP TELEFOON: korter en rustiger --
+   Niets wordt verwijderd: tekst die hier verborgen is, staat nog in de pagina
+   (en op de pagina's waar de knoppen naartoe leiden). Desktop blijft gelijk. */
+@media (max-width: 700px) {
+  /* Openingsblok: titel, één zin, knoppen en een kleinere foto */
+  .hero.hero--split .hero-sub--secondary,
+  .hero.hero--split .hero-pillars {
+    display: none;
+  }
+
+  .hero--split .vermeer-figure--hero-banner {
+    max-width: 78%;
+    margin-inline: auto;
+  }
+
+  /* Diensten: alleen de namen, zonder afgekapte beschrijvingen */
+  .diensten--compact-home .section-sub + .section-sub,
+  .diensten--compact-home .dienst-desc {
+    display: none;
+  }
+
+  .diensten--compact-home .dienst-card {
+    align-items: center;
+  }
+
+  /* Over Karolien: eerste alinea, de rest via "Lees meer over Karolien" */
+  #over-karolien .over-content p + p {
+    display: none;
+  }
+
+  /* De foto van Karolien staat al in het openingsblok */
+  #over-karolien .over-image {
+    display: none;
+  }
+
+  /* Laatste verhaal: zonder grote foto, titel en korte tekst zijn genoeg */
+  .verhalen-home .expo-card-image {
+    display: none;
+  }
+
+  /* Contact: één introzin, zonder harde regelafbrekingen */
+  #contact .section-sub + .section-sub {
+    display: none;
+  }
+
+  #contact .section-sub br {
+    display: none;
+  }
+}
