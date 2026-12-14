@@ -218,7 +218,7 @@ function nav(prefix) {
         </a>
         <ul class="nav-links">
 ${items}
-          <li><a href="${prefix}index.html#contact" class="nav-cta">Afspraak maken</a></li>
+          <li><a href="${prefix}index.html#contact" class="nav-cta">Vraag advies</a></li>
         </ul>
         <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-label="Open menu">
           <span class="nav-menu-toggle-bars" aria-hidden="true">
