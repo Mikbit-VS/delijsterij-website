@@ -9,7 +9,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "perf:lighthouse": "node tools/run-lighthouse.mjs",
-    "verhalen": "node tools/bouw-verhalen.mjs"
+    "verhalen": "node tools/bouw-verhalen.mjs",
+    "reviews": "node tools/bouw-reviews.mjs"
   },
   "repository": {
     "type": "git",

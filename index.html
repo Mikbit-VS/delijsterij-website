@@ -70,14 +70,14 @@
     />
     <link
       rel="preload"
-      href="assets/css/main.css?v=20261214fotos1"
+      href="assets/css/main.css?v=20261214score1"
       as="style"
       onload="
         this.onload = null;
         this.rel = 'stylesheet';
       "
     />
-    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261214fotos1" /></noscript>
+    <noscript><link rel="stylesheet" href="assets/css/main.css?v=20261214score1" /></noscript>
   </head>
   <body>
     <header class="site-header site-header--home" id="top">
@@ -528,182 +528,69 @@
 
       <!-- REFERENTIES -->
       <section class="reviews" id="referenties">
-        <div class="section-header">
-          <div class="section-eyebrow" data-content-key="index.section-eyebrow.3">Referenties</div>
-          <h2 data-content-key="index.h2.3">
-            Vertrouwen groeit<br />door <em>ervaringen van anderen</em>
-          </h2>
-          <p class="section-sub" data-content-key="index.section-sub.4">
-            Klanten en kunstenaars vertellen hoe zij de samenwerking met Karolien hebben ervaren.
-            De meeste van deze reviews zijn op Google geplaatst.
-          </p>
+        <div class="section-header section-header--score">
+          <div>
+            <div class="section-eyebrow" data-content-key="index.section-eyebrow.3">Referenties</div>
+            <h2 data-content-key="index.h2.3">
+              Vertrouwen groeit<br />door <em>ervaringen van anderen</em>
+            </h2>
+            <p class="section-sub" data-content-key="index.section-sub.4">
+              Klanten en kunstenaars vertellen hoe zij de samenwerking met Karolien hebben ervaren.
+              Een greep uit hun reviews op Google.
+            </p>
+          </div>
+          <!-- Score: werk het aantal bij als er reviews bijkomen (zie reviews.html). -->
+          <div class="review-score">
+            <p class="review-score-cijfer" aria-hidden="true">5,0</p>
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p class="review-score-uitleg">
+              <span class="visually-hidden">Gemiddeld 5 van de 5 sterren, </span>uit 20 Google-reviews
+            </p>
+          </div>
         </div>
         <!--
-          REVIEW TOEVOEGEN
-          Kopieer een blok <div class="review-card"> ... </div> en zet het erachter. Geef de
-          tekst en de naam een volgend nummer (index.review-text.4, index.review-author.4).
-          De kaarten schuiven vanzelf van links naar rechts door het beeld; het script onderaan
-          deze pagina herhaalt ze zodat de rij doorloopt.
+          REVIEWS OP DE HOMEPAGE
+          Een greep uit de Google-reviews; alle reviews (met foto's) staan op reviews.html,
+          opgebouwd door tools/bouw-reviews.mjs. Teksten letterlijk zoals op Google.
+          De kaarten schuiven vanzelf door het beeld; het script onderaan deze pagina
+          herhaalt ze zodat de rij doorloopt. Lange review: geef de kaart review-card--wide.
         -->
         <div class="reviews-marquee">
         <div class="reviews-grid">
           <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.1">
-              "Karolien begrijpt als kunstenaar zelf wat een werk nodig heeft. Ze kijkt naar het
-              stuk, niet alleen naar de maat. Dat maakt het verschil."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.1">
-              <strong>Yvonne Heemskerk</strong> — winnaar De Nieuwe Vermeer
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.2">
-              "Karolien heeft echt de tijd genomen om naar mijn schilderij te kijken. Het resultaat
-              overtreft mijn verwachtingen — de lijst lijkt altijd al bij het werk te hebben
-              gehoord."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.2">
-              <strong>Marjan V.</strong> — particuliere klant, Oegstgeest
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.3">
-              "Als fotograaf ben ik kieskeurig over hoe mijn werk gepresenteerd wordt. Bij De
-              Lijsterij word ik echt gehoord. Prachtig vakmanschap, elke keer weer."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.3">
-              <strong>Thomas B.</strong> — fotograaf, Leiden
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.4">
-              "Geweldige service, goede adviezen en een onwijs mooi eindresultaat."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.4">
-              <strong>Jackie Scheel</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.5">
-              "Zeer professioneel, goed advies, mooi atelier en prachtige lijsten gemaakt."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.5">
-              <strong>Edwin van Tulder</strong> — 2026
-            </div>
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“Ik ben ontzettend blij en dankbaar voor onze jarenlange vriendschap en samenwerking,<br />Karoliens (handgemaakte)lijsten geven een extra betekenis aan mijn werk. Wat n vakvrouw!”</p>
+            <div class="review-author"><strong>Yvonne Heemskerk</strong> — 2026</div>
           </div>
           <div class="review-card review-card--wide">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.6">
-              "Karolien heeft enkele diploma’s en getuigschriften voor mij ingelijst. Elke keer ben
-              ik weer onder de indruk van haar vakmanschap, oog voor detail en de kwaliteit van het
-              eindresultaat. Ze neemt echt de tijd om mee te denken over de juiste lijst en
-              afwerking. Ben je op zoek naar iemand die met zorg en passie jouw herinneringen,
-              diploma’s of kunstwerk inlijst? Dan kan ik De Lijsterij van harte aanbevelen!"
-            </p>
-            <div class="review-author" data-content-key="index.review-author.6">
-              <strong>Mik Brokke</strong> — 2026
-            </div>
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“Karolien heeft voor ons 2 glas in lood raampjes uit onze oude kamerdeur ingelijst, zelfs mét verlichting. Wij zijn nog steeds flabbergasted door Karolien's invoelingsvermogen, de kunst om materiaal, geschiedenis en personen te verbinden én precies de juiste snaar te raken. Chapeau!”</p>
+            <div class="review-author"><strong>Stefanie Harries</strong> — 2026</div>
           </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.7">
-              "Ik ben ontzettend blij en dankbaar voor onze jarenlange vriendschap en samenwerking,
-              Karoliens (handgemaakte) lijsten geven een extra betekenis aan mijn werk. Wat ’n
-              vakvrouw!"
-            </p>
-            <div class="review-author" data-content-key="index.review-author.7">
-              <strong>Yvonne Heemskerk</strong> — 2026
-            </div>
+          <div class="review-card review-card--wide">
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“Ik ben ontzettend tevreden met het resultaat! Het inlijsten van mijn kaart is heel mooi en vakkundig gedaan. Karolien gaf uitstekend advies bij het bespreken van de mogelijkheden voor de lijst. Het werk was snel klaar, zonder lange wachttijd/ Een geweldige service en een prachtig resultaat. Zeker een aanrader!”</p>
+            <div class="review-author"><strong>Diana Deist</strong> — 2026</div>
           </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.8">
-              "Karolien heeft een prachtige lijst gemaakt voor een “entrecote” (cadeau voor mijn
-              zoon in zijn keuken!) Daarnaast heb ik een workshop “pimp mijn lijst” gedaan bij
-              Karolien."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.8">
-              <strong>Sprietje Zon</strong> — 2026
-            </div>
+          <div class="review-card review-card--wide">
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“De Lijsterij heeft meerdere schilderijen voor mij schoongemaakt en ingelijst. Hier was ook een moeilijke klus bij met een winterlandschap, en Karolien heeft dat werkelijk prachtig opgelost, waar ik haar nog steeds dankbaar voor ben.<br />De klantvriendelijkheid mag je met een hoofdletter schrijven. Echt een aanrader voor advies en lijstwerk”</p>
+            <div class="review-author"><strong>Cees van Walraven</strong> — 2026</div>
           </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.9">
-              "Meedenken en geweldig vakwerk, daardoor zijn mijn werken opgehaald door de lijst.
-              Dank Karolien."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.9">
-              <strong>Kitty van Deventer</strong> — 2026
-            </div>
+          <div class="review-card review-card--wide">
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“Ik ben zo blij met Karolien, zij maakt mijn schilderijen af. De kleuren, het thema alles komt helemaal tot zijn recht. Door met je in gesprek te gaan, te voelen wat er bij het verhaal hoort krijg je een prachtige lijst die echt op gevoel en met vakman(vrouw)schap gemaakt is. En dat voor een hele mooie redelijke prijs. Dank je wel Karolien, ik geniet er iedere dag van.”</p>
+            <div class="review-author"><strong>Silvia Vink-Heemskerk</strong> — 2026</div>
           </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.10">
-              "Bij Karolien een oude (en voor mij waardevolle) lijst op laten knappen. Prachtig
-              resultaat. Daarna ook 2 zelfgemaakte schilderijen laten inlijsten."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.10">
-              <strong>Lies Griek</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.11">
-              "Ik ben zo blij met Karolien, zij maakt mijn schilderijen af. De kleuren, het thema
-              alles komt helemaal tot zijn recht."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.11">
-              <strong>Silvia Vink-Heemskerk</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.12">
-              "Karolien heeft voor mij een prachtige lijst gemaakt, een echte vakvrouw. Ze vertelt
-              ook vol enthousiasme over haar werk. Nogmaals bedankt, je bent een toppertje."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.12">
-              <strong>Harry Oost</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.13">
-              "Erg tevreden, zo fijn geholpen met het kiezen van de lijst! En het resultaat is dan
-              ook super!"
-            </p>
-            <div class="review-author" data-content-key="index.review-author.13">
-              <strong>Mirella van Elk</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.14">
-              "Karolien is vakkundig, geduldig en als je er om vraagt helpt ze richting bepalen
-              (wat ik af en toe heel goed kon gebruiken). Ik wil dat mijn werk professioneel (en
-              met liefde) wordt ingelijst en daarom kies ik voor De Lijsterij."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.14">
-              <strong>MikeWoningArt</strong> — 2026
-            </div>
-          </div>
-          <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p class="review-text" data-content-key="index.review-text.15">
-              "De Lijsterij heeft meerdere schilderijen voor mij schoongemaakt en ingelijst. Hier
-              was ook een moeilijke klus bij met een winterlandschap, en Karolien heeft dat
-              werkelijk prachtig opgelost, waar ik haar nog steeds dankbaar voor ben."
-            </p>
-            <div class="review-author" data-content-key="index.review-author.15">
-              <strong>Cees van Walraven</strong> — 2026
-            </div>
+          <div class="review-card review-card--wide">
+            <div class="stars" role="img" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review-text">“Bij Karolien een oude (en voor mij waardevolle) lijst op laten knappen. Prachtig resultaat. Daarna ook 2 zelfgemaakte schilderijen laten inlijsten. Samen met Karolien de juiste en mooiste lijst uitgezocht en voor een prima prijs zijn ze beide afgeleverd. Kortom: heel erg blij met z'n professionele lijstenmaker bij ons in dorp. Erg tevreden.”</p>
+            <div class="review-author"><strong>Lies Griek</strong> — 2026</div>
           </div>
         </div>
+        </div>
+        <div class="section-actions">
+          <a href="reviews.html" class="btn-outline">Alle reviews en foto’s</a>
         </div>
       </section>
 

@@ -5511,3 +5511,225 @@ body.page-verhalen .section-eyebrow,
   justify-content: flex-start;
   margin-top: 2rem;
 }
+
+/* -- REVIEWS: pagina met alle Google-reviews en de foto's van klanten -- */
+/* De pagina zelf wordt opgebouwd door tools/bouw-reviews.mjs. */
+body.page-reviews .eyebrow {
+  color: var(--gold-dark);
+}
+
+.reviews-kop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+  padding: calc(64px + 4rem) 3rem 3rem;
+  background: var(--cream);
+}
+
+.reviews-kop .eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.reviews-kop h1 {
+  margin-bottom: 0;
+}
+
+.reviews-kop .hero-sub {
+  max-width: 460px;
+  margin-bottom: 0.5rem;
+}
+
+.reviews-wand {
+  padding-top: 1rem;
+  background: var(--cream);
+}
+
+/* Kolommen in plaats van een raster: kaarten met en zonder foto's hebben
+   heel verschillende hoogtes en sluiten zo zonder gaten op elkaar aan. */
+.reviews-kolommen {
+  columns: 3 300px;
+  column-gap: 1.5rem;
+}
+
+.reviews-kolommen .review-card {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+.review-fotos {
+  margin: 0 0 1.5rem;
+}
+
+.review-fotos-grid {
+  display: grid;
+  gap: 6px;
+  align-items: start;
+}
+
+.review-fotos--2 .review-fotos-grid,
+.review-fotos--3 .review-fotos-grid,
+.review-fotos--4 .review-fotos-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Bij drie foto's krijgt de eerste de volle breedte. */
+.review-fotos--3 .review-fotos-grid > a:first-child {
+  grid-column: 1 / -1;
+}
+
+.review-fotos-grid a {
+  display: block;
+  background: var(--cream-dark);
+}
+
+/* Foto's onbewerkt tonen: niet bijsnijden. */
+.review-fotos-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.2s;
+}
+
+.review-fotos-grid a:hover img {
+  opacity: 0.88;
+}
+
+.review-fotos-grid a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.review-fotos figcaption {
+  margin-top: 0.6rem;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.reviews-slot {
+  padding-top: 3rem;
+  padding-bottom: 5rem;
+  text-align: center;
+  background: var(--cream);
+}
+
+.reviews-slot .quote-text {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  padding-top: 0;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.4;
+}
+
+/* Knop onder de doorlopende rij reviews op de homepage */
+.reviews .section-actions {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1000px) {
+  .reviews-kop {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-kop {
+    padding: calc(64px + 2.5rem) 1.5rem 2rem;
+  }
+
+  .reviews-kolommen .review-card {
+    margin-bottom: 1rem;
+  }
+
+  .reviews-slot {
+    padding-top: 2rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* -- REVIEWS: scoreblok (5,0 met sterren), op de homepage en de reviewpagina -- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.review-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem 2.25rem 1.6rem;
+  background: var(--cream-dark);
+}
+
+/* Op de homepage staat het blok op een donkerder achtergrond: dan licht. */
+.reviews .review-score {
+  background: var(--white);
+}
+
+.review-score-cijfer {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.review-score .stars {
+  font-size: 22px;
+  letter-spacing: 4px;
+  margin-bottom: 0.6rem;
+}
+
+.review-score-uitleg {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+/* Homepage: tekst links, scoreblok rechts */
+.section-header--score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+}
+
+/* Reviewpagina: scoreblok boven de introtekst in de rechterkolom */
+.reviews-kop-rechts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .review-score {
+    padding: 1.4rem 1.75rem 1.3rem;
+  }
+}
+
+/* Platte variant (reviewpagina): cijfer links, sterren en uitleg rechts */
+.review-score--rij {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.75rem;
+}
+
+.review-score--rij .review-score-cijfer {
+  margin-bottom: 0;
+}
+
+.review-score--rij .stars {
+  margin-bottom: 0.35rem;
+}
