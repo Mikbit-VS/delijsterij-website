@@ -123,6 +123,60 @@
       document.body.classList.add('heeft-contactbalk');
     }
 
+    // Telefoon: fotogalerijen als veegrij (zie main.css, VEEGRIJ). Hier alleen de
+    // hint eronder, zodat duidelijk is dat er meer foto's zijn.
+    document
+      .querySelectorAll('.image-mosaic, .portfolio-gallery-grid, .portfolio-archive-band, .portfolio-delicate-lead__frames, .intro-photo-grid')
+      .forEach(function (rij) {
+        if (rij.children.length < 2 || rij.nextElementSibling && rij.nextElementSibling.classList.contains('veeg-hint')) return;
+        var hint = document.createElement('p');
+        hint.className = 'veeg-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = 'Veeg voor meer →';
+        rij.insertAdjacentElement('afterend', hint);
+      });
+
+    // Telefoon: lange teksten inklappen achter "Lees meer" (zie main.css, INKLAPPEN).
+    // Per blok: de eerste alinea blijft staan, de rest klapt in. Zonder JavaScript
+    // blijft alles open. [blok, tekstdeel, knoptekst met naam van de kunstenaar?]
+    var inklapRegels = [
+      ['.artist-section', '.portfolio-feature-copy', true],
+      ['#portfolio-selectie', '.portfolio-feature-copy', false],
+      ['.page-intro', '.story-copy', false],
+    ];
+    var inklapNr = 0;
+    inklapRegels.forEach(function (regel) {
+      document.querySelectorAll(regel[0]).forEach(function (blok) {
+        var tekst = blok.querySelector(regel[1]);
+        if (!tekst || tekst.querySelectorAll(':scope > p').length < 2 && !blok.querySelector('.story-card')) return;
+        document.body.classList.add('inklap-actief');
+        blok.classList.add('inklap-blok');
+        tekst.classList.add('inklap-tekst');
+        var i = inklapNr++;
+        var naamEl = regel[2] ? tekst.querySelector('.section-eyebrow') : null;
+        var naam = naamEl ? naamEl.textContent.trim() : '';
+        var id = 'inklap-' + (i + 1);
+        blok.id = blok.id || id;
+        var knop = document.createElement('button');
+        knop.type = 'button';
+        knop.className = 'inklap-knop';
+        knop.setAttribute('aria-expanded', 'false');
+        knop.setAttribute('aria-controls', blok.id);
+        var zet = function (open) {
+          blok.classList.toggle('is-open', open);
+          knop.setAttribute('aria-expanded', String(open));
+          knop.textContent = open ? 'Minder tonen' : 'Lees meer' + (naam ? ' over ' + naam.split(' ')[0] : '');
+        };
+        zet(false);
+        knop.addEventListener('click', function () {
+          var open = !blok.classList.contains('is-open');
+          zet(open);
+          if (!open) blok.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        tekst.appendChild(knop);
+      });
+    });
+
     // Form submit verloopt server-side via action="contact-form.php" method="POST".
 
     // Foto's bij het contactformulier: maximaal 3, in de browser verkleind tot

@@ -5871,3 +5871,255 @@ a.contact-row-val:has(.contact-icoon) {
     display: none;
   }
 }
+
+/* -- VEEGRIJ: fotogalerijen op telefoons als horizontale rij om doorheen te vegen --
+   Voor .image-mosaic (Inlijsten), .portfolio-gallery-grid (Portfolio, Kunstenaars)
+   en .portfolio-archive-band (Portfolio, Meer voorbeelden). De hint eronder komt uit main.js. */
+.veeg-hint {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body .image-mosaic,
+  body .intro-photo-grid,
+  body .portfolio-gallery-grid,
+  body .portfolio-gallery-grid[class*='portfolio-gallery-grid--'],
+  body .portfolio-archive-band,
+  body .portfolio-archive-band[class*='portfolio-archive-band--'] {
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+    grid-template-columns: none;
+  }
+
+  body .image-mosaic::-webkit-scrollbar,
+  body .intro-photo-grid::-webkit-scrollbar,
+  body .portfolio-gallery-grid::-webkit-scrollbar,
+  body .portfolio-archive-band::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .image-mosaic > *,
+  body .intro-photo-grid > *,
+  body .portfolio-gallery-grid > *,
+  body .portfolio-archive-band > * {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    scroll-snap-align: start;
+  }
+
+  /* Foto's zonder bijschrift: vaste hoogte, zodat de rij gelijk oogt */
+  body .image-mosaic > * img,
+  body .intro-photo-grid > * img,
+  body .portfolio-archive-band > * img {
+    width: 100% !important;
+    height: 300px !important;
+    max-height: none !important;
+    object-fit: cover;
+    aspect-ratio: auto !important;
+  }
+
+  /* Werken met bijschrift (Portfolio, Kunstenaars): hele foto, hooguit 300 px hoog */
+  body .portfolio-gallery-grid img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px !important;
+    object-fit: contain;
+    aspect-ratio: auto !important;
+  }
+
+  body .portfolio-gallery-grid {
+    align-items: flex-start;
+  }
+
+  /* Kaders en uitsneden met een vaste hoogte meegeven met de foto */
+  body .portfolio-gallery-grid .portfolio-work-frame,
+  body .portfolio-gallery-grid .portfolio-panorama-crop,
+  body .portfolio-gallery-grid picture {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* Delicate werken: het tweetal telt mee als losse foto's in de rij */
+  body .portfolio-delicate-duo {
+    display: contents !important;
+  }
+
+  .veeg-hint {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: right;
+  }
+}
+
+/* -- INKLAPPEN: lange teksten op telefoons achter "Lees meer" (knop uit main.js) -- */
+.inklap-knop {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  body.inklap-actief .inklap-blok:not(.is-open) .inklap-tekst > p ~ p,
+  body.inklap-actief .inklap-blok:not(.is-open) .inklap-tekst > .btn-row,
+  body.inklap-actief .inklap-blok:not(.is-open) .story-card {
+    display: none;
+  }
+
+  .inklap-knop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 0.7rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--gold);
+    background: none;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .inklap-knop::after {
+    content: '↓';
+    letter-spacing: 0;
+  }
+
+  .inklap-blok.is-open .inklap-knop::after {
+    content: '↑';
+  }
+}
+
+/* Delicate werken (Portfolio): alle drie de borduurwerken in één veegrij */
+@media (max-width: 700px) {
+  body .portfolio-delicate-lead__frames {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+  }
+
+  body .portfolio-delicate-lead__frames::-webkit-scrollbar {
+    display: none;
+  }
+
+  body .portfolio-delicate-lead__frames .portfolio-gallery-grid--delicate-in-lead {
+    display: contents !important;
+  }
+
+  body .portfolio-delicate-lead__frames .portfolio-work-card {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  body .portfolio-delicate-lead__frames img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 300px !important;
+    object-fit: contain;
+  }
+
+  body .portfolio-delicate-lead__frames .portfolio-work-frame,
+  body .portfolio-delicate-lead__frames .portfolio-panorama-crop,
+  body .portfolio-delicate-lead__frames picture {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    display: block;
+  }
+}
+
+/* Kunstenaars op telefoon: portret niet hoger dan ongeveer een derde scherm */
+@media (max-width: 700px) {
+  body .artist-section .portfolio-feature-image {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  body .artist-section .portfolio-feature-image img {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: 300px !important;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
+
+/* Kunstenaars en Portfolio op telefoon: minder witruimte tussen de blokken */
+@media (max-width: 700px) {
+  body .artist-section .portfolio-showcase {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  body .artist-section .portfolio-showcase:first-child {
+    padding-top: 3rem;
+  }
+
+  body .artist-section .portfolio-feature-copy {
+    padding: 1.5rem 0 0 !important;
+  }
+
+  body.page-portfolio .portfolio-showcase,
+  body.page-portfolio .portfolio-archive {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Portfolio, Uitgelicht werk op telefoon: de twee tabernakellijsten naast elkaar */
+@media (max-width: 700px) {
+  body.page-portfolio .portfolio-feature-image--duo {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+
+  body.page-portfolio .portfolio-feature-image--duo img {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* Diensten op telefoon (Inlijsten): alleen de namen, zonder afgekapte beschrijvingen */
+@media (max-width: 700px) {
+  .diensten .dienst-desc {
+    display: none;
+  }
+
+  .diensten .dienst-card {
+    align-items: center;
+  }
+}
