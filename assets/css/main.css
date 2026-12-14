@@ -5733,3 +5733,25 @@ body.page-reviews .eyebrow {
 .review-score--rij .stars {
   margin-bottom: 0.35rem;
 }
+
+/* WhatsApp-rij in de contactgegevens: als actie herkenbaar, met gouden onderstreping */
+a.contact-row-val--whatsapp > span {
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 1px;
+}
+
+/* Iconen bij adres, telefoon en WhatsApp */
+a.contact-row-val:has(.contact-icoon) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.contact-icoon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+  position: relative;
+  top: 3px;
+}
